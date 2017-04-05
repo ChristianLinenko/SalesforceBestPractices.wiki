@@ -1,0 +1,1 @@
+Here's the trigger factory with the kill switch: [Trigger Factory](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Trigger%20Factory)
