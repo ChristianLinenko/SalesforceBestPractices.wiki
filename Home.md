@@ -1,0 +1,1 @@
+Welcome to the SalesforceBestPractices wiki! This repository is used by a couple of Salesforce developers who have spent their careers making SFDC development easier. Any code nuggets we find helpful will make their way to this repo. Stay tuned for more updates.
