@@ -2,4 +2,5 @@ Welcome to the SalesforceBestPractices wiki! This repository is used by a couple
 
 ### Custom Frameworks
 [Separation of Concerns](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/SOC)
+<br/>
 [Trigger Factory](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Trigger%20Factory)
