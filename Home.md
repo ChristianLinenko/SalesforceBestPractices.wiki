@@ -1,4 +1,4 @@
-Intro
+### Intro
 
 Welcome to the Salesforce Best Practices wiki! This repository is used by a couple of Salesforce developers who thought it would be helpful to have helpful bits in a centralized location. Any code nuggets, helpful documentation, or anything else we find beneficial will make their way to this repo. Stay tuned for more updates.
 
