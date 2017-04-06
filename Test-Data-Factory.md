@@ -1,1 +1,3 @@
-Link: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_best_practices.htm
+We all know the deal. We've read the [Salesforce documentation](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_best_practices.htm). We've all stayed up late trying to get something deployed because test code is failing because someone changed some configuration. We've also had to go update test code in several places for the same reason.
+
+Well this framework is the the answer.
