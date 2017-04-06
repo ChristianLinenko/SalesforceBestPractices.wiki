@@ -6,7 +6,7 @@ What we came up with is a Test Data Factory based on the [Singleton Design Patte
     Account a = new Account();
     a.Name = 'Test Account';
     insert a;
-As you can see the only field that's required on account is Name. What happens if someone adds another required field for whatever reason. Then you're going to have find everywhere in test code (well all code really) that you're mocking data and update those references. Instead you can use the Test Data Factory and the derived Test Data Generators.
+As you can see the only field that's required on account is Name. What happens if someone adds another required field for whatever reason. Then you're going to have find everywhere in test code (well all code really) that you're mocking data and update those references. Instead you can use the Test Data Factory and the derived Test Data Generators (TDG).
 
     /* the account test data generator */
     @isTest
@@ -65,7 +65,13 @@ As you can see the only field that's required on account is Name. What happens i
         public override void AfterInsert() {}
     }
 
+As you can see in the TDG it's setting all the necessary fields for the account that can be created. To invoke it in your test class now all you have to do is:
+
+    Account a = (Account)TestDataFactory.createRecord('Account');
+
+As you can see it's much cleaner. So now instead of finding all places where you're creating account records, you only have to do it in 1 spot.
 
 ### Additional Documentation
 [Apex Unit Testing Best Practices](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_best_practices.htm)
+<br/>
 [Salesforce Design Patterns](https://developer.salesforce.com/page/Apex_Design_Patterns)
