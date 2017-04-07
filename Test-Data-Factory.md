@@ -81,5 +81,4 @@ Over the years this has become my go to method for test data. There's just about
 <br/>
 [Salesforce Design Patterns](https://developer.salesforce.com/page/Apex_Design_Patterns)
 
-### Installation Instructions
-https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Test%20Data%20Factory
+**Installation Instructions: **https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Test%20Data%20Factory
