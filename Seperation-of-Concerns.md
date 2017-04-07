@@ -103,7 +103,7 @@ I know what you're thinking, "that's all well and good but until I see it in act
 * In the case where a trigger's Domain layer is calling 1 method that isn't doing any DML (before insert/update on the triggered records), then calling a Service layer isn't necessary.
 
 ### Summary
-We really are shooting for a 1 size fits all solution and it really does give us a clear understanding of where logic lives. If you have any questions, don't hesitate to ask.
+We really are shooting for a 1 size fits all solution and it really does give us a clear understanding of where logic lives. If you have any questions, don't hesitate to ask. A link to the folder in this repo can be found [here](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/SOC).
 
 ### Additional Documentation
 [Separation of Concerns Framework](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/SOC).
