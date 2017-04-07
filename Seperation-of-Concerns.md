@@ -17,12 +17,12 @@ Now that we have the UOW created, we need to add stuff to it. For this example, 
 
 	public static void doCrazyMethod(SObjectUnitOfWork uow)
 	{
-	    List<Account> accs = [SELECT Id, Name, Expedia_Hotel_Id__c FROM Account WHERE Expedia_Hotel_Id__c != null];
+	    List<Account> accs = [SELECT Id, Name FROM Account WHERE Custom_Field__c != null];
 	    for(Account a: accs)
 	    {
-	        if(!a.Name.contains(a.Expedia_Hotel_Id__c)
+	        if(!a.Name.containsIgnoreCase(a.Custom_Field__c)
 	        {
-	            a.Name += a.Expedia_Hotel_Id__c;
+	            a.Name += a.Custom_Field__c;
 	            uow.registerDirty(a);
 	            Contact con = new Contact(
 	                firstName = 'Steve',
@@ -83,7 +83,7 @@ UOW does NOT support upserts.
 * The most straight forward layer. 
 * This code is designed to act as the query layer, executing all SOQL queries. 
 
-There should only be one of each of these layers per object. So Onboarding__c would have OnboardingsSelector.cls, OnboardingsService.cls, and OnboardingsDomain.cls. Object names in class definitions must be plural.
+There should only be one of each of these layers per object. So if you have a custom object called Onboarding__c, you would have OnboardingsSelector.cls, OnboardingsService.cls, and OnboardingsDomain.cls. Object names in class definitions must be plural.
 
 ### Examples
 I know what you're thinking, "that's all well and good but until I see it in action it's not going to stick." Then let's run through some examples.
