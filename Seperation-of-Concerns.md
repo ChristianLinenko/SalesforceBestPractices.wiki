@@ -89,13 +89,13 @@ There should only be one of each of these layers per object. So Onboarding__c wo
 I know what you're thinking, "that's all well and good but until I see it in action it's not going to stick." Then let's run through some examples.
 
 **Using SOC with Visualforce Pages**
-<insert VF soc Image>
+![SOC - VF](https://github.com/ChristianLinenko/SalesforceBestPractices/blob/master/Documentation/SOC%20-%20VF.png)
 
 **Using SOC from a Trigger**
-<insert Trigger soc Image>
+![SOC - VF](https://github.com/ChristianLinenko/SalesforceBestPractices/blob/master/Documentation/SOC%20-%20Trigger.png)
 	 	 	 
-Using SOC from a REST Service
-<insert REST soc Image> 	 	 	 
+**Using SOC from a REST Service**
+![SOC - VF](https://github.com/ChristianLinenko/SalesforceBestPractices/blob/master/Documentation/SOC%20-%20VF.png)
 
 **Other Notes on Flow**
 * If 2 or more domain layers are going to share the same query, then the Service layer will call the Selector class and pass the results to the Domain layers.
