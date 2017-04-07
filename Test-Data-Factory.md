@@ -80,3 +80,6 @@ Over the years this has become my go to method for test data. There's just about
 [Apex Unit Testing Best Practices](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_best_practices.htm)
 <br/>
 [Salesforce Design Patterns](https://developer.salesforce.com/page/Apex_Design_Patterns)
+
+### Installation Instructions
+https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Test%20Data%20Factory
