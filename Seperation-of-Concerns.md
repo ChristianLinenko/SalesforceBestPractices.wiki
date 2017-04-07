@@ -72,11 +72,13 @@ UOW does NOT support upserts.
 * The business logic layer. 
 * Called from the service layer to invokes business specific logic.
 * Either adds records that need to be DML'ed to Unit of Work, or updates them specifically.
+
 **Service Layer**
 * This layer acts as the orchestrator.
 * Creates Unit of Work.
 * Calls various domain layers to invoke business logic.
 * Commits Unit of Work.
+
 **Selector Layer**
 * The most straight forward layer. 
 * This code is designed to act as the query layer, executing all SOQL queries. 
