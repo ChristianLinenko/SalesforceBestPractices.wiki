@@ -13,16 +13,16 @@ Before we start talking about the layers let's spend a few minutes talking about
 	});
 
 **Adding records to the UOW**
-Now that we have the UOW created, we need to add stuff to it. For this example, let's say that we need to each time an account is processed in a trigger, we need to check to see if the account has the EID appended to the name and if not, we need to update the name, then create a new case and link it to the account and also create a new contact (stupid I know).
+Now that we have the UOW created, we need to add stuff to it. For this example, let's say that we need to each time an account is processed in a trigger, we need to check to see if the account has a custom field appended to the name and if not, we need to update the name, then create a new case and link it to the account and also create a new contact (stupid I know).
 
 	public static void doCrazyMethod(SObjectUnitOfWork uow)
 	{
 	    List<Account> accs = [SELECT Id, Name FROM Account WHERE Custom_Field__c != null];
 	    for(Account a: accs)
 	    {
-	        if(!a.Name.containsIgnoreCase(a.Custom_Field__c)
+	        if(!a.Name. endsWithIgnoreCase(a.Custom_Field__c)
 	        {
-	            a.Name += a.Custom_Field__c;
+	            a.Name += (' (' + a.Custom_Field__c + ')');
 	            uow.registerDirty(a);
 	            Contact con = new Contact(
 	                firstName = 'Steve',
