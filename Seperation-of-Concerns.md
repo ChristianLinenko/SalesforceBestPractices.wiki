@@ -1,5 +1,5 @@
 ### Overview
-So we've all seen the SOC framework and it's been implemented in different ways. This document is geared at giving us a single source of truth for how to implement SOC in our org.
+Apex can be a tough programming language to wrap your head around. Not in what it does, but what it doesn't. One thing you can do is to implement a framework that makes your code readable, reusable, and really bulkified (the 3 R's). Separation of Concerns (SOC) is that framework and can be very useful for your org regardless of scale.
 
 ### Unit of Work (UOW)
 Before we start talking about the layers let's spend a few minutes talking about Unit of Work (SObjectUnitOfWork). UOW is a slick data structure that allows you to insert, update, delete, and even create relationships with 1 simple call. It does this by storing the records that need to be created in various data structures inside itself, then when you call uow.commitWork(), commits all the staged DML in the most optimized way possible. This is how it works.
