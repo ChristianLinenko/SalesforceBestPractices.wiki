@@ -71,7 +71,7 @@ UOW does NOT support upserts.
 **Domain Layer**
 * The business logic layer. 
 * Called from the service layer to invokes business specific logic.
-* Either adds records that need to be DML'ed to Unit of Work, or 
+* Either adds records that need to be DML'ed to Unit of Work, or updates them specifically.
 **Service Layer**
 * This layer acts as the orchestrator.
 * Creates Unit of Work.
