@@ -74,11 +74,9 @@ As you can see in the TDG it's setting all the necessary fields for the account 
 As you can see it's much cleaner. So now instead of finding all places where you're creating account records and updating the default values they're setting, you only have to do it in 1 spot. Also because of the getInstance() call in the TDG, there will only be 1 of these instances floating around.
 
 ### Summary
-Over the years this has become my go to method for test data. There's just about every overloaded method you can imagine and at the end of the day, this is crazy useful. If anyone has any questions or has any suggestions on how to make it better, let us know. We're always looking to make our lives as SFDC developers easier. Happy coding!!!
+Over the years this has become my go to method for test data. There's just about every overloaded method you can imagine and at the end of the day, this is crazy useful. If anyone has any questions or has any suggestions on how to make it better, let us know. We're always looking to make our lives as SFDC developers easier. A link to the folder in this repo can be found [here](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Test%20Data%20Factory). Happy coding!!!
 
 ### Additional Documentation
 [Apex Unit Testing Best Practices](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_best_practices.htm)
 <br/>
 [Salesforce Design Patterns](https://developer.salesforce.com/page/Apex_Design_Patterns)
-<br/>
-[Folder in Repo](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Test%20Data%20Factory)
