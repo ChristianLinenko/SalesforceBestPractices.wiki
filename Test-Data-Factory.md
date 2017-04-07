@@ -71,7 +71,7 @@ As you can see in the TDG it's setting all the necessary fields for the account 
 
     Account a = (Account)TestDataFactory.createRecord('Account');
 
-As you can see it's much cleaner. So now instead of finding all places where you're creating account records, you only have to do it in 1 spot.
+As you can see it's much cleaner. So now instead of finding all places where you're creating account records and updating the default values they're setting, you only have to do it in 1 spot. Also because of the getInstance() call in the TDG, there will only be 1 of these instances floating around.
 
 ### Summary
 Over the years this has become my go to method for test data. There's just about every overloaded method you can imagine and at the end of the day, this is crazy useful. If anyone has any questions or has any suggestions on how to make it better, let us know. We're always looking to make our lives as SFDC developers easier. Happy coding!!!
