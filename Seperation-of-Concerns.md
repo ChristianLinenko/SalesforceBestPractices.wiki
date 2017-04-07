@@ -5,13 +5,16 @@ So we've all seen the SOC framework and it's been implemented in different ways.
 Before we start talking about the layers let's spend a few minutes talking about Unit of Work (SObjectUnitOfWork). UOW is a slick data structure that allows you to insert, update, delete, and even create relationships with 1 simple call. It does this by storing the records that need to be created in various data structures inside itself, then when you call uow.commitWork(), commits all the staged DML in the most optimized way possible. This is how it works.
 
 **Creating a new UOW**
+
 	SObjectUnitOfWork uow = new SObjectUnitOfWork(new Schema.SObjectType[] {
 	        Account.SObjectType,
 	        Contact.SObjectType,
 	        Case.SObjectType
 	});
+
 **Adding records to the UOW**
 Now that we have the UOW created, we need to add stuff to it. For this example, let's say that we need to each time an account is processed in a trigger, we need to check to see if the account has the EID appended to the name and if not, we need to update the name, then create a new case and link it to the account and also create a new contact (stupid I know).
+
 	public static void doCrazyMethod(SObjectUnitOfWork uow)
 	{
 	    List<Account> accs = [SELECT Id, Name, Expedia_Hotel_Id__c FROM Account WHERE Expedia_Hotel_Id__c != null];
@@ -42,6 +45,7 @@ Now that we have the UOW created, we need to add stuff to it. For this example, 
 As you can see we're doing inserts, updates, and also registering a new relationship between the case and the newly created contact. UOW is intelligent enough to recognize that the record hasn't been created yet, and to wait for after the DML happens before inserting the case with the contact Id.
 
 **Committing DML using UOW**
+
 	//create UOW
 	SObjectUnitOfWork uow = new SObjectUnitOfWork(new Schema.SObjectType[] {
 	    Account.SObjectType,
@@ -99,28 +103,5 @@ Using SOC from a REST Service
 ### Summary
 We really are shooting for a 1 size fits all solution and it really does give us a clear understanding of where logic lives. If you have any questions, don't hesitate to ask.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-We've created a stripped down version of SOC and here it is:
+### Additional Documentation
 [Separation of Concerns Framework](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/SOC).
