@@ -112,6 +112,10 @@ Have you ever had some code that you're writing that needs to follow several spe
 		}
 	}
 
+
+
+### Summary
+
 ### Additional Documentation
 [Dreamforce Presentation](https://www.youtube.com/watch?v=0Ch3WTvlvTw)
 [Salesforce Documentation](https://developer.salesforce.com/page/The_Flow_Factory_Design_Pattern)
