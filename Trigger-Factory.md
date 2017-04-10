@@ -13,20 +13,23 @@ Notice how we're adding all events and this can also be used on any object. Only
 
 **Trigger Factory**
 
-    public static void createHandler() {
+    public static void createHandler() 
+    {
        // Get the sObjectName we are working with
         sObjectName = ObjectName(trigger.new , trigger.old);
         //check to see if trigger(s) have been disabled via the Trigger Overrides custom setting
         TriggerOverridesSelector tos = new TriggerOverridesSelector();
         bypassTrigger = tos.bypassTrigger(sObjectName);
         System.debug('bypassTrigger: ' + bypassTrigger);
-        if (!bypassTrigger) {
+        if (!bypassTrigger) 
+        {
             // Get a handler appropriate to the object being processed  
             ITrigger handler = getHandler(Trigger.old, Trigger.new );
             execute(handler);
             //System.debug('Executing Handler for object: '+ sObjectName);
         }
-        else {
+        else 
+        {
             //System.debug('NOT Executing Handler for object: '+ sObjectName);
         }
     }
