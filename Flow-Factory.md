@@ -7,6 +7,110 @@ Have you ever had some code that you're writing that needs to follow several spe
 * FlowFactory.Step - The class your custom flow steps derive from. Each one of these steps have a processStep() and a finish() method. You should do all your querying, callouts, or business logic in the processStep() methods and your DML in your finish() methods.
 
 ### Example
+public with sharing class CustomFlow extends FlowFactory.FlowParent
+{
+	@future(callout = true)
+	public static void executeFlowAsync(String accountsString)
+	{
+		CustomFlow cFlow = new CustomFlow();
+		cFlow.executeFlow(bAsync, (List<Account>)JSON.deserialize(accountsString, List<Account>.class));
+	}
+
+	public FlowFactory.FlowState executeFlow(Boolean bAsync, List<Account> accounts)
+	{
+		ContactFlowState state = new CustomFlowState(accounts, bAsync);
+		FlowFactory.Step step;
+		step = new QuerySomeData();// first step class instance
+		step.stepName = QuerySomeData.class.toString();// first step name
+		processSteps(step, state);// process the step, kick off the process
+		return state;
+	}
+
+	public class CustomFlowState extends FlowFactory.FlowState
+	{
+		public Boolean bAsync { get; set; }
+		public List<Account> accounts { get; set; }
+		
+		public CustomFlowState(List<Account> accs, Boolean b)
+		{
+			accounts = accs;
+			bAsync = b;
+		}
+	}
+
+	public class QuerySomeData extends FlowFactory.Step 
+	{
+		public override FlowFactory.Step processStep(FlowFactory.FlowState fs)
+		{
+			CustomFlowState state = (CustomFlowState) fs;
+			state.steps.add(this);		
+			// do your querying and aggregations prepping for the callout
+			this.nextStep = createInstance(MakeCallout.class.toString());
+			return this.nextStep;
+		} 
+
+		public override void finish()
+		{
+		}
+	}
+
+	public class MakeCallout extends FlowFactory.Step 
+	{
+		public override FlowFactory.Step processStep(FlowFactory.FlowState fs)
+		{
+			CustomFlowState state = (CustomFlowState) fs;
+			state.steps.add(this);		
+			// make callout to wherever
+			this.nextStep = createInstance(DoDML.class.toString());
+			return this.nextStep;
+		} 
+
+		public override void finish()
+		{
+		}
+	}
+
+	public class DoDML extends FlowFactory.Step 
+	{
+		public override FlowFactory.Step processStep(FlowFactory.FlowState fs)
+		{
+			System.debug('Processing Flow Step: ContactServiceSync');
+			CustomFlowState state = (CustomFlowState) fs;
+			state.steps.add(this);		
+			// get your records ready to be updated, actual DML will happen in finish method
+			this.nextStep = createInstance(CompleteFlow.class.toString());
+			return this.nextStep;
+		}
+
+		public override void finish()
+		{
+			// do your DML in the finish method
+			CustomFlowState state = (CustomFlowState) fs;
+			try
+			{
+				// do DML
+			}
+			catch(Exception e)
+			{
+				Logger.exception(e);
+			}
+		}
+	}
+
+	public class CompleteFlow extends FlowFactory.Step 
+	{
+		public override FlowFactory.Step processStep(FlowFactory.FlowState fs)
+		{
+			CustomFlowState state = (CustomFlowState) fs;
+			state.steps.add(this);		
+			return null;//ends flow
+		}
+
+		public override void finish(FlowFactory.FlowState fs)
+		{
+		}
+	}
+}
 
 ### Additional Documentation
 [Dreamforce Presentation](https://www.youtube.com/watch?v=0Ch3WTvlvTw)
