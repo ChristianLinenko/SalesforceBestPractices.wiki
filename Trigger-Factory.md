@@ -3,9 +3,11 @@ One of the oldest and and most bomb proof way of implementing Apex code is the T
 
 ### How It Works
 **Trigger**
+
     trigger CustomObjectTrigger on Custom_Object__c (after delete, after insert, after undelete, after update, before delete, before insert, before update) {
 	TriggerFactory.createHandler();
     }
+
 Notice how we're adding all events and this can also be used on any object. Only create one of these per object.
 
 
