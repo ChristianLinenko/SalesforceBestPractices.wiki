@@ -31,9 +31,40 @@ Notice how we're adding all events and this can also be used on any object. Only
         }
     }
 
+This code is doing a few things. 
+#1 It first derives the object name from the trigger context. 
+#2 Then it takes object name and checks the kill switches to see if it should fire or not.
+#3 If it's enabled, it then calls getHandler which appends _TriggerHandler to the object name and attempts to create an instance of the class. If one doesn't exist it uses the TriggerFactoryHandlerBase class.
 
+**Trigger Handler**
 
+    public with sharing class CustomObject_TriggerHandler extends TriggerFactoryHandlerBase{
+        
+        
+        public override void OnBeforeInsert(List<SObject> newRecords)
+        {
+            // call some utility class
+        }
+        
+        public override void OnAfterInsert(List<SObject> newRecords)
+        {
+            // call some utility class
+        }
+        
+        public override void OnBeforeUpdate(List<SObject> oldRecords, List<SObject> updatedRecords, Map<ID, SObject> oldRecordMap, Map<ID, SObject> newRecordMap)
+        {
+            // call some utility class
+        }
+        
+        public override void OnBeforeDelete(List<SObject> deleteRecords, Map<ID, SObject> deleteRecordsMap)
+        {        
+            // call some utility class
+        }
+    }
 
+All this does is override the base class and call the utilities class.
+
+### As you can see this is a much cleaner implementation of Triggers. If you have any questions or concerns, let us know. Happy coding!
 
 
 ### Additional Documentation
