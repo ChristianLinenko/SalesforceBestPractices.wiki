@@ -119,5 +119,7 @@ Code can get very complex if you have several steps that need to fire sequential
 
 ### Additional Documentation
 [Dreamforce Presentation](https://www.youtube.com/watch?v=0Ch3WTvlvTw)
+<br/>
 [Salesforce Documentation](https://developer.salesforce.com/page/The_Flow_Factory_Design_Pattern)
+<br/>
 [Flowfactory Github Repo](https://github.com/apurkiss/course-complete/blob/master/Classes/FlowFactory.cls)
