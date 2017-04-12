@@ -115,7 +115,7 @@ Have you ever had some code that you're writing that needs to follow several spe
 This code is pretty simple. First you can see that this class derives from FlowFactory.FlowParent. Then you have a current state FlowFactory.FlowState, which stores all the information necessary and then that gets passed to all the FlowFactory.Step states. Another thing to keep in mind is that each FlowFactory.Step has a process step part, and then a complete step. So the state machine will fire all the states based on how you structure the code in processStep(), then it will fire all the finish() methods. Therefore, if you have any DML you can put it in the finish() methods which will keep the state machine, aka flow, cleaner. Also if you don't need to make a callout you probably don't need to make this asynchronous but it's nice to have the option.
 
 ### Summary
-Code can get very complex if you have several steps that need to fire sequentially. This framework will greatly increase the code's readability, reusability, and scalability. If you have any questions please let me know. Happy coding!
+Code can get very complex if you have several steps that need to fire sequentially. This framework will greatly increase the code's readability, reusability, and scalability. A link to the folder in this repo can be found [here](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Flow%20Factory). If you have any questions please let me know. Happy coding!
 
 ### Additional Documentation
 [Dreamforce Presentation](https://www.youtube.com/watch?v=0Ch3WTvlvTw)
