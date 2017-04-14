@@ -8,13 +8,13 @@ First thing you need to do is to create a new batch helper class that derives of
 
     public with sharing class CustomProcessBatchHelper extends BatchHelperBase
     {
-	public override Boolean shouldIRun() { return true; }
-	public override Id startJob(Integer jobSpace)
-	{
-		CustomProcessBatchClass cpbc = new CustomProcessBatchClass();
-		Id returnId = shouldIRun()  && jobSpace > 0 ?  Database.executeBatch(cpbc) : null;
-		return returnId;
-	}	
+        public override Boolean shouldIRun() { return true; }
+        public override Id startJob(Integer jobSpace)
+        {
+            CustomProcessBatchClass cpbc = new CustomProcessBatchClass();
+            Id returnId = shouldIRun()  && jobSpace > 0 ?  Database.executeBatch(cpbc) : null;
+            return returnId;
+        }	
     }
 
 It overrides the BatchHelperBase and returns a Boolean stating should I run or not? The other thing it does is fire a custom batch class. Super simple. Then you need 1 scheduled class and it looks like this.
