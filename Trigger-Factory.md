@@ -67,8 +67,8 @@ This code is doing a few things.
 
 All this does is override the base class and call the utilities class.
 
+### Summary
 As you can see this is a much cleaner implementation of Triggers. Here's a [link](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Trigger%20Factory) to the code in this repo. If you have any questions or concerns, let us know. Happy coding!
-
 
 ### Additional Documentation
 [Apex Trigger Factory](https://github.com/ChristianLinenko/SalesforceBestPractices/tree/master/Frameworks/Trigger%20Factory)
